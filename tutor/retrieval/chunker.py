@@ -71,7 +71,12 @@ def chunk_fixed_size(text: str, size: int = 1000, overlap: int = 100) -> list[st
     # TODO (Task 1, Level 1)
     # Hint: step = size - overlap. Loop `start` over range(0, len(text), step) and take
     #       text[start:start + size]. Stop once a piece reaches the end of the text.
-    raise NotImplementedError("Task 1 Level 1: chunk_fixed_size")
+    words=[]
+    step = size - overlap
+    for i in range(0, len(text), step):
+      words.append(text[i:size+i])
+    return words
+    
 
 
 # ----------------------------------------------------------------------------
