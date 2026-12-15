@@ -78,7 +78,7 @@ def chunk_fixed_size(text: str, size: int = 1000, overlap: int = 100) -> list[st
       words.append(text[i:size+i])
       if text[len(text)-1] in words[len(words)-1]:
         break
-    return words if len(words)>=s
+    return words if len(words)>=s else []
     
 
 
