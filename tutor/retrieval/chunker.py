@@ -73,12 +73,12 @@ def chunk_fixed_size(text: str, size: int = 1000, overlap: int = 100) -> list[st
     #       text[start:start + size]. Stop once a piece reaches the end of the text.
     words=[]
     step = size - overlap
-    s=len(text)/size
+    s=int(len(text)/size)
     for i in range(0, len(text), step):
       words.append(text[i:size+i])
       if text[len(text)-1] in words[len(words)-1]:
         break
-    return words
+    return words if len(words)>=s
     
 
 
