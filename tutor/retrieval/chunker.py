@@ -101,6 +101,36 @@ def split_into_sections(markdown: str) -> list[tuple[str, str]]:
       are dropped.
     - Bodies are stripped of leading/trailing whitespace; sections with an empty body are dropped.
     """
+    sections= [("Introduction",[])]
+    current_h2=""
+    in_code= False
+    skipping = False
+    for line in markdown.splitlines():
+      if line.strip()[0:3]=="```":
+        in_code=True
+      if line.strip()[-3:]=="```":
+        in_code
+      elif not in_code: 
+        if line.strip()[0]=="#":
+         continue
+        if line.strip()[0:3]=="## ":
+          heading=line.strip()[3:]
+          if not is_noise_heading(heading):
+            sections.append((heading,[]))
+          else:
+            sections.append(("__noise__",[]))
+          current_h2=heading
+        if line.strip()[0:4]=="### ":
+          heading=line.strip()[4:]
+          if not is_noise_heading(heading):
+            sections.append((current_h2 + " > " + heading,[]))
+          else:
+            sections.append(("__noise__",[]))
+      else:
+        sections(len(sections)-1)[1].append(line.strip())
+    for i in len(sections):
+      if sections[i][1]==[] or sections[i][0]=="__noise__":
+        del sections[i]       
     # TODO (Task 1, Level 2)
     # Suggested plan:
     #   sections = [("Introduction", [])]   # list of (path, list_of_lines)
@@ -113,7 +143,8 @@ def split_into_sections(markdown: str) -> list[tuple[str, str]]:
     #             (append a marker like ("__noise__", []) for noise so its lines go nowhere useful)
     #       - otherwise append the line to the LAST section's list of lines
     #   finally join each section's lines with "\n", strip, and keep non-noise, non-empty ones.
-    raise NotImplementedError("Task 1 Level 2: split_into_sections")
+    
+     
 
 
 # ----------------------------------------------------------------------------
