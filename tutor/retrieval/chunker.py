@@ -105,37 +105,40 @@ def split_into_sections(markdown: str) -> list[tuple[str, str]]:
     current_h2=""
     in_code= False
     skipping = False
-    if line:
-     for line in markdown.splitlines():
-       if line.strip()[0:3]=="```":
-         in_code=True
-         sections(len(sections)-1)[1].append(line.strip())
+    
+    for line in markdown.splitlines():      
+      if line.strip()[0:3]=="```":
+        in_code=not in_code
+        sections[-1][1].append(line)
+        continue
+      elif not in_code: 
+        if line.strip()[0:2]=="# ":
          continue
-       if line.strip()[-3:]=="```":
-         in_code=False
-         sections(len(sections)-1)[1].append(line.strip())
-         continue
-       elif not in_code: 
-         if line.strip()[0:2]=="# ":
+        if line.strip()[0:3]=="## ": 
+          heading=line.strip()[3:].strip()
+          skipping=is_noise_heading(heading)
+          if not skipping:
+            sections.append((heading,[]))       
+          else:         
+            sections.append(("__noise__",[]))
+          current_h2=heading
           continue
-         if line.strip()[0:3]=="## ":
-           heading=line.strip()[3:]
-           if not is_noise_heading(heading):
-             sections.append((heading,[]))
-           else:
-             sections.append(("__noise__",[]))
-           current_h2=heading
-         if line.strip()[0:4]=="### ":
-           heading=line.strip()[4:]
-           if not is_noise_heading(heading):
-             sections.append((current_h2 + " > " + heading,[]))
-           else:
-             sections.append(("__noise__",[]))
-       else:
-         sections[-1][1].append(line.strip())
-     for i in range(len(sections)):
-       if sections[i][1]==[] or sections[i][0]=="__noise__":
-         del sections[i]       
+        if line.strip()[0:4]=="### ":
+          heading=line.strip()[4:].strip()
+          if is_noise_heading(heading):
+            sections.append(("__noise__",[]))
+          elif skipping:
+            sections.append(("__noise__",[]))   
+          else:
+            sections.append((current_h2 + " > " + heading,[]))
+          continue
+      sections[-1][1].append(line)
+    result=[]
+    for path, lines in sections:
+      body="\n".join(lines).strip()
+      if path!="__noise__" and body:
+        result.append(path, body)
+    return result
     # TODO (Task 1, Level 2)
     # Suggested plan:
     #   sections = [("Introduction", [])]   # list of (path, list_of_lines)
