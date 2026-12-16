@@ -44,7 +44,15 @@ def tokenize(text: str) -> list[str]:
 
 def overlap_score(query_tokens: list[str], doc_tokens: list[str]) -> int:
     """The simplest possible search score: how many DISTINCT query words appear in the doc."""
+    
+    
+    distinct=set(list1)
+    return len(distinct)
+        
     # TODO (Task 2, Level 1)   Hint: Python sets.
+    
+   
+ 
    
 
 
@@ -79,7 +87,7 @@ class BM25:
         #   self.N         number of documents
         self.N= len(doc_tokens)
         #   self.doc_lens  numpy array with the length (in tokens) of every document
-        self.doc_lens= np.array()
+        self.doc_lens= np.array([],[])
         #   self.avgdl     average document length
         #   self.tfs       list of Counter objects, one per document (collections.Counter(tokens))
         #   self.df        dict: token -> number of documents containing it (count each doc once!)
