@@ -32,6 +32,9 @@ def tokenize(text: str) -> list[str]:
     - drop tokens that are in STOPWORDS
     tokenize("What is the Fenwick tree? O(log n)!") -> ["fenwick", "tree", "o", "log", "n"]
     """
+    text=text.lower()
+    words=re.findall(r"[a-z0-9]+",text)
+    
     # TODO (Task 2, Level 1)
     # Hint: re.findall(r"[a-z0-9]+", text.lower()) gives you the words. Then filter out STOPWORDS.
     raise NotImplementedError("Task 2 Level 1: tokenize")
