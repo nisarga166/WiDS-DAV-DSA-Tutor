@@ -34,16 +34,18 @@ def tokenize(text: str) -> list[str]:
     """
     text=text.lower()
     words=re.findall(r"[a-z0-9]+",text)
+    words=[x for x in words if x not in STOPWORDS]
+    return words
     
     # TODO (Task 2, Level 1)
     # Hint: re.findall(r"[a-z0-9]+", text.lower()) gives you the words. Then filter out STOPWORDS.
-    raise NotImplementedError("Task 2 Level 1: tokenize")
+   
 
 
 def overlap_score(query_tokens: list[str], doc_tokens: list[str]) -> int:
     """The simplest possible search score: how many DISTINCT query words appear in the doc."""
     # TODO (Task 2, Level 1)   Hint: Python sets.
-    raise NotImplementedError("Task 2 Level 1: overlap_score")
+   
 
 
 # ----------------------------------------------------------------------------
@@ -75,7 +77,9 @@ class BM25:
         """Precompute everything that does not depend on the query."""
         # TODO (Task 2, Level 2) Compute and store on self:
         #   self.N         number of documents
+        self.N= len(doc_tokens)
         #   self.doc_lens  numpy array with the length (in tokens) of every document
+        self.doc_lens= np.array()
         #   self.avgdl     average document length
         #   self.tfs       list of Counter objects, one per document (collections.Counter(tokens))
         #   self.df        dict: token -> number of documents containing it (count each doc once!)
