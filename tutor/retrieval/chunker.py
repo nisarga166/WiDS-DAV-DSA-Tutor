@@ -137,7 +137,7 @@ def split_into_sections(markdown: str) -> list[tuple[str, str]]:
     for path, lines in sections:
       body="\n".join(lines).strip()
       if path!="__noise__" and body:
-        result.append(path, body)
+        result.append((path, body))
     return result
     # TODO (Task 1, Level 2)
     # Suggested plan:
