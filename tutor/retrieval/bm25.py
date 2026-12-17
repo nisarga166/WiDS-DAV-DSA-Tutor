@@ -89,15 +89,18 @@ class BM25:
         """Precompute everything that does not depend on the query."""
         # TODO (Task 2, Level 2) Compute and store on self:
         #   self.N         number of documents
-        self.N= len(doc_tokens)
+        self.N= len(docs_tokens)
         #   self.doc_lens  numpy array with the length (in tokens) of every document
-        self.doc_lens= np.array([],[])
+        self.doc_lens= np.array([len(i) for i in docs_tokens])
         #   self.avgdl     average document length
+        self.avgdl= self.doc_lens.sum()/self.N
         #   self.tfs       list of Counter objects, one per document (collections.Counter(tokens))
+        self.tfs= [collections.Counter(i) for i in docs_tokens]
         #   self.df        dict: token -> number of documents containing it (count each doc once!)
+        self.df
         #   self.idf       dict: token -> self._idf(df)
         # then `return self` so you can write BM25().fit(docs).
-        raise NotImplementedError("Task 2 Level 2: BM25.fit")
+        
 
     def _idf(self, df: int) -> float:
         # TODO (Task 2, Level 2): rule 1, the idf formula from the class docstring. Use math.log.
