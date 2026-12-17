@@ -46,8 +46,12 @@ def overlap_score(query_tokens: list[str], doc_tokens: list[str]) -> int:
     """The simplest possible search score: how many DISTINCT query words appear in the doc."""
     
     
-    distinct=set(list1)
-    return len(distinct)
+    distinct=set(doc_tokens)
+    c=0
+    for i in distinct:
+        if i in query_tokens:
+            c+=1
+    return c
         
     # TODO (Task 2, Level 1)   Hint: Python sets.
     
