@@ -97,30 +97,58 @@ class BM25:
         #   self.tfs       list of Counter objects, one per document (collections.Counter(tokens))
         self.tfs= [collections.Counter(i) for i in docs_tokens]
         #   self.df        dict: token -> number of documents containing it (count each doc once!)
-        self.df
-        #   self.idf       dict: token -> self._idf(df)
+        self.df={}
+        for tf in self.tfs:
+            for word in tf:
+                self.df[word]= self.df.get(word, 0) + 1
+        #  self.idf       dict: token -> self._idf(df)
+        self.idf={}
+        for key, value in self.df:
+            self.idf[key]= self._idf(value)
         # then `return self` so you can write BM25().fit(docs).
+        return self
         
 
     def _idf(self, df: int) -> float:
         # TODO (Task 2, Level 2): rule 1, the idf formula from the class docstring. Use math.log.
-        raise NotImplementedError("Task 2 Level 2: BM25._idf")
+        return math.log(1 + (self.N − df + 0.5) / (df + 0.5))
 
     def score(self, query_tokens: list[str]) -> np.ndarray:
         """Return an array of length N with the BM25 score of every document."""
         # TODO (Task 2, Level 2)
-        # scores = np.zeros(self.N)
-        # for every token t in the query (skip tokens with no idf, they appear in no document):
+        scores = np.zeros(self.N)
+        # (skip tokens with no idf, they appear in no document)
+        for t in query_tokens:
+            if t not in self.idf:
+                continue
+            else:
+                s=0
+                for i in self.tfs:
+                    tf=i[t]
+                    k1=self.k1
+                    b=self.b
+                    scores[s]+= self.idf[t]*tf*(k1+1)/(tf + k1*(1-b+b*self.doc_lens[s]/self.avgdl))
+                s+=1
+        return scores
+                
+            
         #     for every document i: add  idf(t) * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len_i / avgdl))
         # Start with plain Python loops. Level 3 asks you to make it faster with numpy.
-        raise NotImplementedError("Task 2 Level 2: BM25.score")
+        
 
     def top_k(self, query_tokens: list[str], k: int = 5) -> list[tuple[int, float]]:
         """Indices and scores of the k best documents, best first (ties: lower index first)."""
-        # TODO (Task 2, Level 2)
+        scores= self.score(query_tokens)
+        a=np.sort(scores)
+        b=np.argsort(-scores, kind="stable")[:k]
+        result=[]
+        for i, s in zip(b, a[::-1]):
+            result.append((int(i),float(s)))
+        return result
+            
         # Hint: scores = self.score(query_tokens); sort the indices by score, highest first;
         #       for equal scores the smaller index comes first.
-        raise NotImplementedError("Task 2 Level 2: BM25.top_k")
+        
 
 
 # ----------------------------------------------------------------------------
