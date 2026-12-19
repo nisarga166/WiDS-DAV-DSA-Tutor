@@ -101,9 +101,10 @@ class DenseRetriever:
     def search(self, query: str, k: int = 5):
         """Return [(chunk, similarity), ...] for the k most similar chunks, best first."""
         embeded_query= self.encoder.encode([self.query_prefix + query])[0]
-        query_norm= normalize_rows(embeded_query)
+        query_norm= embeded_query/ np.linalg.norm(embeded_query)
         similarities= self.matrix@query_norm
         idx= np.argpartition(-similarities,k)[:k]
+        idx= idx[np.argsort(-similarities)]
         return [(self.chunks[i], float(similarities[i])) for i in idx]
         # TODO (Task 3, Level 2)
         # 1. embed the query: self.encoder.encode([self.query_prefix + query])[0], then normalize it
