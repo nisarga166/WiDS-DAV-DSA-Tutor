@@ -129,7 +129,7 @@ class BM25:
                     k1=self.k1
                     b=self.b
                     scores[s]+= self.idf[t]*tf*(k1+1)/(tf + k1*(1-b+b*self.doc_lens[s]/self.avgdl))
-                s+=1
+                    s+=1
         return scores
                 
             
