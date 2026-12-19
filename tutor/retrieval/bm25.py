@@ -111,7 +111,7 @@ class BM25:
 
     def _idf(self, df: int) -> float:
         # TODO (Task 2, Level 2): rule 1, the idf formula from the class docstring. Use math.log.
-        return math.log(1 + (self.N − df + 0.5) / (df + 0.5))
+        return math.log(1 + (self.N - df + 0.5) / (df + 0.5))
 
     def score(self, query_tokens: list[str]) -> np.ndarray:
         """Return an array of length N with the BM25 score of every document."""
