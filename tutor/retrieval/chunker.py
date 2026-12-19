@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field, asdict
 
 # Sections that are just link lists / noise and should not become chunks
-NOISE_HEADINGS = ("practice problems", "problems", "other sources", "references", "related articles")
+NOISE_HEADINGS = ("practice problems", "problems", "other sources", "references", "related articles", "practise problems")
 
 
 @dataclass
