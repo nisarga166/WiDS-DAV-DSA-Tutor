@@ -104,7 +104,7 @@ class BM25:
                 self.df[word]= self.df.get(word, 0) + 1
         #  self.idf       dict: token -> self._idf(df)
         self.idf={}
-        for key, value in self.df:
+        for key, value in self.df.items():
             self.idf[key]= self._idf(value)
         # then `return self` so you can write BM25().fit(docs).
         return self
