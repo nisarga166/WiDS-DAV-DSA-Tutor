@@ -18,17 +18,28 @@ import numpy as np
 def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     """cos(angle between a and b) = (a . b) / (|a| * |b|).  1 = same direction, 0 = unrelated.
     Return 0.0 if either vector is all zeros."""
+    na=np.linalg.norm(a)
+    nb=np.linalg.norm(b)
+    if na==0.0 or nb==0.0:
+        return 0.0
+    return float(np.dot(a,b)/(na*nb))  
     # TODO (Task 3, Level 1)   Hint: np.dot and np.linalg.norm
-    raise NotImplementedError("Task 3 Level 1: cosine_similarity")
-
 
 def normalize_rows(matrix: np.ndarray) -> np.ndarray:
     """Divide every row by its length so each row has length 1 (rows of zeros stay zero).
     After this, cosine similarity is just a dot product."""
-    # TODO (Task 3, Level 1)
+    row_length= np.linalg.norm(matrix, axis=1, keepdims=True)
+    row_length[row_length==0] = 1
+    return matrix/row_length
+    #for i,c in zip(row_length,range(len(row_length))):
+        #if i==0:
+            #row_length[c]=1
+    #new_matrix= np.array([i/row_length[c] for i,c in zip(matrix, range(len(row_length)))])
+    
+# TODO (Task 3, Level 1)
     # Hint: np.linalg.norm(matrix, axis=1, keepdims=True) gives each row's length.
     #       Replace zero lengths by 1 before dividing (so you don't divide by zero).
-    raise NotImplementedError("Task 3 Level 1: normalize_rows")
+    
 
 
 # ----------------------------------------------------------------------------
