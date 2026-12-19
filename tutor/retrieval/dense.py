@@ -76,13 +76,16 @@ class DenseRetriever:
         """Embed the index_text() of every chunk and return the row-normalized matrix.
         (Level 3: load from / save to a cache file so we don't recompute every run.)"""
         # TODO (Task 3, Level 2)
-        # texts = [c.index_text() for c in self.chunks]
+        texts = [c.index_text() for c in self.chunks]
+        embeded_texts= self.encoder.encode(texts, show_progress=True)
+        texts_norm= normalize_rows(embeded_texts)
+        return texts_norm
         # embed them with self.encoder.encode(texts, show_progress=True) and normalize the rows.
         #
         # TODO (Task 3, Level 3): caching. Embedding 1000+ chunks takes a while on a laptop.
         # path = self._cache_path(); if it is not None and exists -> return np.load(path)
         # otherwise compute, then save with np.save(path, matrix) (create the folder first).
-        raise NotImplementedError("Task 3 Level 2: DenseRetriever.build")
+       
 
     def _cache_path(self) -> Path | None:
         """A cache file name that changes whenever the model or the chunks change."""
@@ -97,12 +100,17 @@ class DenseRetriever:
 
     def search(self, query: str, k: int = 5):
         """Return [(chunk, similarity), ...] for the k most similar chunks, best first."""
+        embeded_query= self.encoder.encode([self.query_prefix + query])[0]
+        query_norm= normalize_rows(embeded_query)
+        similarities= self.matrix@query_norm
+        idx= np.argpartition(-similarities,k)[:k]
+        return [(self.chunks[i], float(similarities[i])) for i in idx]
         # TODO (Task 3, Level 2)
         # 1. embed the query: self.encoder.encode([self.query_prefix + query])[0], then normalize it
         # 2. similarities = self.matrix @ q   (one number per chunk; works because rows are normalized)
         # 3. take the k highest (np.argsort(-sims)[:k] is fine; np.argpartition is faster)
         # 4. return [(self.chunks[i], float(sims[i])), ...] best first
-        raise NotImplementedError("Task 3 Level 2: DenseRetriever.search")
+        
 
 
 # ----------------------------------------------------------------------------
