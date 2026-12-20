@@ -103,8 +103,9 @@ class DenseRetriever:
         embeded_query= self.encoder.encode([self.query_prefix + query])[0]
         query_norm= embeded_query/ np.linalg.norm(embeded_query)
         similarities= self.matrix@query_norm
-        idx= np.argpartition(-similarities,k)[:k]
-        idx= idx[np.argsort(-similarities)]
+        k = min(k, len(similarities))
+        idx = np.argpartition(-similarities, k - 1)[:k]
+        idx = idx[np.argsort(-similarities[idx])]
         return [(self.chunks[i], float(similarities[i])) for i in idx]
         # TODO (Task 3, Level 2)
         # 1. embed the query: self.encoder.encode([self.query_prefix + query])[0], then normalize it
