@@ -32,8 +32,21 @@ def hit_at_k(retrieved_docs: list[str], gold_docs: list[str], k: int) -> bool:
 def recall_at_k(retrieved_docs: list[str], gold_docs: list[str], k: int) -> float:
     """Fraction of the gold docs that appear somewhere in the first k retrieved docs.
     gold = [A, B], top-k contains A only -> 0.5.  Empty gold list -> 0.0."""
+    retr= set(retrieved_docs[:k])
+    gd= set(gold_docs)
+    
+    if gd:
+        
+        c=0
+        for i in gd:
+            
+            if i in retr:
+             c+=1
+        return float(c/len(gd))
+    return 0.0
+    
     # TODO (Task 4, Level 2)   Hint: turn gold_docs and retrieved_docs[:k] into sets.
-    raise NotImplementedError("Task 4 Level 2: recall_at_k")
+    
 
 
 # ----------------------------------------------------------------------------
