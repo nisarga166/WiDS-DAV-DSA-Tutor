@@ -89,7 +89,7 @@ def check_citations(answer: str, num_sources: int) -> dict:
         for i in cit:
             if i<1 or i>num_sources:
                 ch_cit["invalid"].append(i)
-    if "not_found" in answer.lower():
+    if NOT_FOUND.lower() in answer.lower():
         ch_cit["said_not_found"]=True  
     return ch_cit
 
