@@ -51,10 +51,11 @@ def format_sources(chunks) -> str:
     [S2] (...)
     ...
     Sources are separated by one blank line."""
+    
     # TODO (Task 5, Level 2)
     # For chunk number i (starting at 1): f"[S{i}] ({c.doc} | {where})\n{c.text}"
     # where `where` is "title > section", or just the title if section is empty.
-    raise NotImplementedError("Task 5 Level 2: format_sources")
+    
 
 
 def build_messages(question: str, chunks) -> list[dict]:
