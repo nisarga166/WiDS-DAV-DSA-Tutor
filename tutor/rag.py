@@ -17,7 +17,7 @@ Answer the student's question using ONLY the numbered sources below.
 Rules:
 - After every sentence that uses a source, cite it like [S1] or [S2][S3].
 - Only cite sources from the list. Never invent a source number.
-- If the sources do not contain the answer, reply exactly: "{NOT_FOUND}"
+- If the sources do not contain the answer, reply exactly: '{NOT_FOUND}'
 - Be clear and short. Use simple words; the student is a beginner."""
 
 
@@ -28,10 +28,15 @@ def extract_citations(answer: str) -> list[int]:
     """All source numbers cited in the answer, in order of first appearance, no repeats.
     "Use a heap [S2]. It is O(m log n) [S1][S2]." -> [2, 1]
     Also accept a lowercase 's' and spaces inside the brackets: "[ s3 ]" -> 3."""
-    # TODO (Task 5, Level 1)
+    cit=[]
+    for m in re.finditer(r"\[\s*[sS]\s*(\d+)\s*\]", answer):
+        if int(m.group(1)) not in cit:
+            cit.append(int(m.group(1)))
+    return cit  
+# TODO (Task 5, Level 1)
     # Hint: re.finditer(r"\[\s*[sS]\s*(\d+)\s*\]", answer) finds every citation;
     #       m.group(1) is the number as a string. Keep the first appearance only.
-    raise NotImplementedError("Task 5 Level 1: extract_citations")
+    
 
 
 # ----------------------------------------------------------------------------
