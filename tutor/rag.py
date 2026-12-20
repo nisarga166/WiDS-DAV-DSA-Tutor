@@ -51,7 +51,11 @@ def format_sources(chunks) -> str:
     [S2] (...)
     ...
     Sources are separated by one blank line."""
-    
+    formatsc= []
+    for i, c in enumerate(chunks, start=1):
+        where= f"{c.title} > {c.section}" if c.section else f"{c.title}"
+        formatsc.append(f"[S{i}] ({c.doc} | {where})\n{c.text}")
+    return "\n\n".join(formatsc)
     # TODO (Task 5, Level 2)
     # For chunk number i (starting at 1): f"[S{i}] ({c.doc} | {where})\n{c.text}"
     # where `where` is "title > section", or just the title if section is empty.
@@ -62,9 +66,9 @@ def build_messages(question: str, chunks) -> list[dict]:
     """Two messages: the system prompt, then a user message containing the
     numbered sources (format_sources) followed by the question."""
     # TODO (Task 5, Level 2)
-    # user content: "Sources:\n\n" + format_sources(chunks) + "\n\nQuestion: " + question
-    # return [system message with SYSTEM_PROMPT, user message]
-    raise NotImplementedError("Task 5 Level 2: build_messages")
+    user_content= "Sources:\n\n" + format_sources(chunks) + "\n\nQuestion: " + question
+    return [{"role":"system", "content":SYSTEM_PROMPT}, {"role":"user", "content": user_content}]
+    
 
 
 def check_citations(answer: str, num_sources: int) -> dict:
@@ -74,7 +78,20 @@ def check_citations(answer: str, num_sources: int) -> dict:
     - invalid: cited numbers that are < 1 or > num_sources (the model made them up)
     - said_not_found: the answer contains NOT_FOUND (ignoring case)"""
     # TODO (Task 5, Level 2)   Use extract_citations, then build the dict described above.
-    raise NotImplementedError("Task 5 Level 2: check_citations")
+    ch_cit={}
+    cit= extract_citations(answer)
+    ch_cit["cited"]=cit
+    ch_cit["invalid"]=[]
+    ch_cit["said_not_found"]=False
+    ch_cit["has_citation"]=False
+    if cit:
+        ch_cit["has_citation"]=True
+        for i in cit:
+            if i<1 or i>num_sources:
+                ch_cit["invalid"].append(i)
+    if "not_found" in answer.lower():
+        ch_cit["said_not_found"]=True  
+    return ch_cit
 
 
 # ----------------------------------------------------------------------------
