@@ -186,22 +186,25 @@ def check_syntax(code: str, language: str = "python") -> list[SyntaxIssue]:
         Return one SyntaxIssue per "error:" line, with the line number and the text after
         "error: ". Ignore "warning:" and "note:" lines.
     """
-    if cpp_available():
-        code_obj= compile_cpp(code, "/home/nisarga/WiDS-DAV-DSA-Tutor/tests/week2")
-        if code_obj[1]=="":
-            return []
-        else:
+    if language=="cpp":
+        code_obj= subprocess.run(["g++", "-std=c++17", "-fsyntax-only", "-x", "c++", "-"], input=code, capture_output=True, text=True)
+        if code_obj.stderr:
             syntaxlt=[]
-            synlt= code_obj[1].split("<stdin>")
+            synlt= code_obj.stderr.splitlines()
             for i in synlt:
-                if "error:" in i:
-                    i = i.split(":")
-                    syntaxlt.append((i[0], i[3]))
-            return syntaxlt                 
+                if i.startswith("<stdin>"):
+                    parts= i.split(":", 4)
+                    if len(parts)>=5 and parts[3].strip()=="error":
+                        syntaxlt.append(SyntaxIssue(int(parts[1]), parts[4].strip()))
+            return syntaxlt
+            
+        else:
+            return []
+                             
     try:
         compile(code, "main.py", "exec")
     except SyntaxError as code_obj:
-        return [(code_obj.lineno, code_obj.msg)] 
+        return [SyntaxIssue(code_obj.lineno, code_obj.msg)] 
     
     return []
     # TODO (Task 1)
