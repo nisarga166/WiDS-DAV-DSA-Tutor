@@ -226,8 +226,21 @@ def classify(returncode: int | None, stderr: str, timed_out: bool) -> str:
     On Linux and macOS, a program killed by signal S gets returncode -S.
     Use hasattr(signal, "SIGXFSZ") before using a signal name: Windows doesn't have them.
     """
-    # TODO (Task 1)
-    raise NotImplementedError("Task 1: classify")
+    if timed_out == True:
+        return "TLE"
+    if returncode == 0:
+        return "OK"
+    if "MemoryError" in stderr:
+        return "MLE"
+    if ("File too large" in stderr) or (hasattr(signal, "SIGXFSZ") and returncode == -signal.SIGXFSZ):
+        return "OLE"
+    
+    if hasattr(signal, "SIGXCPU") and returncode == -signal.SIGXCPU:
+        return "TLE"
+    if hasattr(signal, "SIGKILL") and returncode == -signal.SIGKILL:
+        return "MLE"
+    return "RE"
+    
 
 
 # ----------------------------------------------------------------------------
