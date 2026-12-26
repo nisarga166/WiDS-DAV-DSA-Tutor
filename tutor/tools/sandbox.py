@@ -266,8 +266,46 @@ def run_code(code: str, language: str = "python", input_text: str = "", time_lim
       3. rc, out, err, timed_out, seconds = _run_with_limits(cmd, input_text, folder, ...)
       4. Return RunResult(classify(rc, err, timed_out), out, err[-4000:], rc, seconds)
     """
+   with tempfile.TemporaryDirectory() as folder:
+       if check_syntax(code, language)!= []:
+           ch= check_syntax(code, language)
+           verdict="CE"
+           stderr= "line "+ch.line+": "+ch.message
+           returncode = None
+           seconds = 0
+           
+       else:
+           if language=="python":
+               
+               os.makedirs(folder, exist_ok=True)
+               with open(os.path.join(folder, "main.py"), "w", encoding="utf-8") as f:
+                   f.write(code)
+               with open(os.path.join(folder, "guard.py"), "w", encoding="utf-8") as f:
+                   f.write(GUARD) 
+               cmd = [sys.executable, "-I", guard.py, main.py]
+           elif language=="cpp":
+               exe, messages = compile_cpp(code, folder)
+               if exe is None:
+                   verdict= "CE"
+                   stderr= messages
+               else:
+                   cmd=[exe]
+               memory_mb= None
+           rc, out, err, timed_out, seconds = _run_with_limits(cmd, input_text, folder, seconds, memory_mb, output_mb)
+        
+                  
+               
+ 
+
+       
+        return RunResult(verdict, stdout, stderr, returncode, seconds)
+
+           
+       
+           
+           
     # TODO (Task 1)
-    raise NotImplementedError("Task 1: run_code")
+    
 
 
 def run_python(code: str, stdin: str = "", time_limit: float = 2.0, memory_mb: int = 256,
