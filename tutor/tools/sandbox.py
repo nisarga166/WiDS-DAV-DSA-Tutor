@@ -186,10 +186,27 @@ def check_syntax(code: str, language: str = "python") -> list[SyntaxIssue]:
         Return one SyntaxIssue per "error:" line, with the line number and the text after
         "error: ". Ignore "warning:" and "note:" lines.
     """
+    if cpp_available():
+        code_obj= compile_cpp(code, "\\wsl$\Ubuntu\home\nisarga\WiDS-DAV-DSA-Tutor")
+        if code_obj[1]=="":
+            return []
+        else:
+            syntaxlt=[]
+            synlt= code_obj[1].split("<stdin>")
+            for i in synlt:
+                if "error:" in i:
+                    i = i.split(":")
+                    syntaxlt.append((i[0], i[3]))
+            return syntaxlt
+            
+        
+     
+    code_obj=   compile(code, "main.py", "exec")
+    try:
+        exec(code_obj)
+    except:
+        return [(code_obj.lineno, code_obj.msg)]  
     # TODO (Task 1)
-    raise NotImplementedError("Task 1: check_syntax")
-
-
 # ----------------------------------------------------------------------------
 # You write: classify
 # ----------------------------------------------------------------------------
