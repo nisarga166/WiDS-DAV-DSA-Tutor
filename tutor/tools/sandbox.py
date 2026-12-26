@@ -197,15 +197,13 @@ def check_syntax(code: str, language: str = "python") -> list[SyntaxIssue]:
                 if "error:" in i:
                     i = i.split(":")
                     syntaxlt.append((i[0], i[3]))
-            return syntaxlt
-            
-        
-     
-    code_obj=   compile(code, "main.py", "exec")
+            return syntaxlt                 
     try:
-        exec(code_obj)
-    except:
-        return [(code_obj.lineno, code_obj.msg)]  
+        compile(code, "main.py", "exec")
+    except SyntaxError as code_obj:
+        return [(code_obj.lineno, code_obj.msg)] 
+    
+    return []
     # TODO (Task 1)
 # ----------------------------------------------------------------------------
 # You write: classify
