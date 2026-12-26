@@ -187,7 +187,7 @@ def check_syntax(code: str, language: str = "python") -> list[SyntaxIssue]:
         "error: ". Ignore "warning:" and "note:" lines.
     """
     if cpp_available():
-        code_obj= compile_cpp(code, "\\wsl$\Ubuntu\home\nisarga\WiDS-DAV-DSA-Tutor")
+        code_obj= compile_cpp(code, "\\wsl$\Ubuntu\home\nisarga\WiDS-DAV-DSA-Tutor\tests\week2")
         if code_obj[1]=="":
             return []
         else:
