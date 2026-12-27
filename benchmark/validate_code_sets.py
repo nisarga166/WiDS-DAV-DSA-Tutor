@@ -199,6 +199,12 @@ def check_correct(entry: dict, problem: Problem) -> list[str]:
     -> [f"the code is wrong on this input:\\n{text}"]   (the input helps the author fix it)
     Otherwise [].
     """
+    wrong_inp=[]
+    samp_inp= ([s["input"] for s in problem.samples])
+    rand_inp= (problem, RANDOM_TESTS)
+    for i in samp_inp:
+        if (i.verdict is not "OK") or (i.stdout != i.reference_output):
+            wrong_inp.append(f"the code is wrong on this input:\\n{text}")
     # TODO (Task 2)
     raise NotImplementedError("Task 2: check_correct")
 
