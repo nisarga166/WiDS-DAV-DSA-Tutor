@@ -284,7 +284,7 @@ def run_code(code: str, language: str = "python", input_text: str = "", time_lim
                    f.write(code)
                with open(os.path.join(folder, "guard.py"), "w", encoding="utf-8") as f:
                    f.write(GUARD) 
-               cmd = [sys.executable, "-I", guard.py, main.py]
+               cmd = [sys.executable, "-I", "guard.py", "main.py"]
        else:
            exe, messages = compile_cpp(code, folder)
            if exe is None: 
