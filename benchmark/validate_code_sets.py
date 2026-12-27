@@ -200,10 +200,10 @@ def check_correct(entry: dict, problem: Problem) -> list[str]:
     Otherwise [].
     """
     
-    c=run_code(s["code"], s["language"], s["input"])
+    
     samp_inp= [s["input"] for s in problem.samples]
-    samp_verdict= [c.verdict for s in problem.samples]
-    samp_outp= [c.stdout for s in problem.samples]
+    samp_verdict= [run_code(s["code"], s["language"], s["input"]).verdict for s in problem.samples]
+    samp_outp= [run_code(s["code"], s["language"], s["input"]).stdout for s in problem.samples]
     samp_q= [s["problem"] for s in problem.samples]
     rand_inp= random_inputs(problem, RANDOM_TESTS)
     for i in range(len(samp_inp)):
