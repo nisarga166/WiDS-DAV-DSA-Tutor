@@ -269,12 +269,13 @@ def run_code(code: str, language: str = "python", input_text: str = "", time_lim
    with tempfile.TemporaryDirectory() as folder:
        
        if language== "python":
-           if check_syntax(code, language)!= []:
-               ch= check_syntax(code, language)
+           ch = check_syntax(code, language)
+           stderr=[] 
+           if ch!= []:
                verdict="CE"
-               stderr= "line "+ch.line+": "+ch.message
+               stderr= "\n".join("line "+i.line+": "+i.message for i in ch)
                returncode = None
-               seconds = 0
+               seconds = 0.0
                stdout=""
                return RunResult(verdict, stdout, stderr, returncode, seconds)
            else:
@@ -289,10 +290,11 @@ def run_code(code: str, language: str = "python", input_text: str = "", time_lim
            if exe is None: 
                verdict= "CE"
                stderr= messages
+               return RunResult(verdict, "", stderr, None, 0.0)
            else:
                cmd=[exe]
            memory_mb= None
-       rc, out, err, timed_out, seconds = _run_with_limits(cmd, code, folder, seconds, memory_mb, output_mb)
+       rc, out, err, timed_out, seconds = _run_with_limits(cmd, input_text, folder, time_limit, memory_mb, output_mb)
        return RunResult(classify(rc, err, timed_out), out, err[-4000:], rc, seconds)
 
            
