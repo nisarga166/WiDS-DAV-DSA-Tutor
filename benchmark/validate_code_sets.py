@@ -207,7 +207,7 @@ def check_correct(entry: dict, problem: Problem) -> list[str]:
     samp_q= [s["problem"] for s in problem.samples]
     rand_inp= random_inputs(problem, RANDOM_TESTS)
     for i in range(len(samp_inp)):
-        if (samp_verdict[i] is not "OK") or (samp_outp[i] != reference_output(samp_q[i], samp_inp[i])):        
+        if (samp_verdict[i] != "OK") or (samp_outp[i] != reference_output(samp_q[i], samp_inp[i])):        
             return [(f"the code is wrong on this input:\\n{samp_inp[i]}")]
     return []
     # TODO (Task 2)
