@@ -199,17 +199,14 @@ def check_correct(entry: dict, problem: Problem) -> list[str]:
     -> [f"the code is wrong on this input:\\n{text}"]   (the input helps the author fix it)
     Otherwise [].
     """
-    c= [run_code(entry["code"], entry["language"], s["input"], time_limit=TIME_LIMIT) for s in problem.samples]
-    #r= run_code(entry["code"], entry["language"], s["input"])
-    samp_inp= [s["input"] for s in problem.samples]
-    samp_verdict= [c[i].verdict for i,s in enumerate(problem.samples)]
     
-    samp_outp= [c[i].stdout for i,s in enumerate(problem.samples)]
-    samp_q= [for s in problem.samples]
-    rand_inp= random_inputs(problem, RANDOM_TESTS)
-    for i in range(len(samp_inp)):
-        if (samp_verdict[i] != "OK") or outputs_match(samp_outp[i],reference_output(samp_q[i], samp_inp[i])):       
-            return [(f"the code is wrong on this input:\n{samp_inp[i]}")]
+    inp= [s["input"] for s in problem.samples] + random_inputs(problem, RANDOM_TESTS)
+    r= [run_code(entry["code"], entry["language"], i, time_limit=TIME_LIMIT) for i in inp]
+    
+    #r= run_code(entry["code"], entry["language"], s["input"])
+    for i in range(len(inp)):
+        if (r[i].verdict != "OK") or  not outputs_match(r[i].stdout,reference_output(problem, inp[i])):       
+            return [(f"the code is wrong on this input:\n{inp[i]}")]
     return []
     # TODO (Task 2)
     
