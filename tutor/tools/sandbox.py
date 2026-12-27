@@ -266,7 +266,7 @@ def run_code(code: str, language: str = "python", input_text: str = "", time_lim
       3. rc, out, err, timed_out, seconds = _run_with_limits(cmd, input_text, folder, ...)
       4. Return RunResult(classify(rc, err, timed_out), out, err[-4000:], rc, seconds)
     """
-   with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory() as folder:
        
        if language== "python":
            ch = check_syntax(code, language)
