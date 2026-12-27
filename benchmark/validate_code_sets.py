@@ -199,14 +199,19 @@ def check_correct(entry: dict, problem: Problem) -> list[str]:
     -> [f"the code is wrong on this input:\\n{text}"]   (the input helps the author fix it)
     Otherwise [].
     """
-    wrong_inp=[]
-    samp_inp= ([s["input"] for s in problem.samples])
-    rand_inp= (problem, RANDOM_TESTS)
-    for i in samp_inp:
-        if (i.verdict is not "OK") or (i.stdout != i.reference_output):
-            wrong_inp.append(f"the code is wrong on this input:\\n{text}")
+    
+    c=run_code(s["code"], s["language"], s["input"])
+    samp_inp= [s["input"] for s in problem.samples]
+    samp_verdict= [c.verdict for s in problem.samples]
+    samp_outp= [c.stdout for s in problem.samples]
+    samp_q= [s["problem"] for s in problem.samples]
+    rand_inp= random_inputs(problem, RANDOM_TESTS)
+    for i in range(len(samp_inp)):
+        if (samp_verdict[i] is not "OK") or (samp_outp[i] != reference_output(samp_q[i], samp_inp[i])):        
+            return [(f"the code is wrong on this input:\\n{samp_inp[i]}")]
+    return []
     # TODO (Task 2)
-    raise NotImplementedError("Task 2: check_correct")
+    
 
 
 # ----------------------------------------------------------------------------
