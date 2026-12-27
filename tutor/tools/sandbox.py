@@ -273,7 +273,7 @@ def run_code(code: str, language: str = "python", input_text: str = "", time_lim
            stderr=[] 
            if ch!= []:
                verdict="CE"
-               stderr= "\n".join("line "+i.line+": "+i.message for i in ch)
+               stderr= "\n".join("line "+str(i.line)+": "+i.message for i in ch)
                returncode = None
                seconds = 0.0
                stdout=""
