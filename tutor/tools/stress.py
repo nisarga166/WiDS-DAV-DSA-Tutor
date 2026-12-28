@@ -95,7 +95,8 @@ def stress_test(code: str, language: str, brute: str, gen, n_tests: int = MAX_TE
     """
     rng = random.Random(seed)
     start = time.perf_counter()
-    for t in range(n_tests)
+    for t in range(n_tests):
+        
     # TODO (Task 3)
                     
     raise NotImplementedError("Task 3: stress_test")
