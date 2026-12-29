@@ -17,12 +17,14 @@ A few honest lines per question is enough.
 
 ## Task 2: The bug set
 1. What I tried first: 1) I was trying to run_code on each item of problem.samples.
-                       2) I was comparing the sample's stored answer to the reference answer.
+                       2) I was comparing the sample's stored answer to the reference answer. Both of the above in check_correct(). 
              
-2. What went wrong or confused me: 1) I was getting a KeyError as the item in problem samples did not contain any code which I was trying to fetch.
+3. What went wrong or confused me: 1) I was getting a KeyError as the item in problem samples did not contain any code which I was trying to fetch.
                                    2) I was not getting my required output.
-4. What I did about it (docs, a friend, AI): As I saw that it was a 
-5. One thing I understand now:
+4. What I did about it (docs, a friend, AI): 1) As I saw that it was a KeyError, I tried exploring the Problem dataclass. There I saw that it supported only two keys - input and output when problem.samples was called. I saw it from tutor/problems.py.
+2) I ran the entry's code and compared it with the reference answer. The run_code instance took entry's code and language but took the input text from the item in problem.samples. For this, I had to use some Google help because at first I was not able to figure that I was comparing two equivalent things. It was a common sense mistake. 
+
+6. One thing I understand now: We should always check the documentation for any class's function or method before assuming anything. 
 
 ## Task 3: The stress tester
 1. What I tried first:
