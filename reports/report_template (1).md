@@ -16,10 +16,13 @@ A few honest lines per question is enough.
 4. One thing I understand now: Different methods return different output messages. Hence we should strictly follow the docstring methods instead of taking any similar looking function from the file. This would avoid any unwanted errors. 
 
 ## Task 2: The bug set
-1. What I tried first:
-2. What went wrong or confused me:
-3. What I did about it (docs, a friend, AI):
-4. One thing I understand now:
+1. What I tried first: 1) I was trying to run_code on each item of problem.samples.
+                       2) I was comparing the sample's stored answer to the reference answer.
+             
+2. What went wrong or confused me: 1) I was getting a KeyError as the item in problem samples did not contain any code which I was trying to fetch.
+                                   2) I was not getting my required output.
+4. What I did about it (docs, a friend, AI): As I saw that it was a 
+5. One thing I understand now:
 
 ## Task 3: The stress tester
 1. What I tried first:
