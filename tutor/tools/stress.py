@@ -96,6 +96,17 @@ def stress_test(code: str, language: str, brute: str, gen, n_tests: int = MAX_TE
     rng = random.Random(seed)
     start = time.perf_counter()
     for t in range(n_tests):
+      if time.perf_counter() - start > time_budget: 
+          return None
+      n = 1 + t * max_n // n_tests
+      case = gen.generate(rng, n)
+      cex = check_case(code, language, brute, gen, case, time_limit)
+      if cex and True:
+          cex.tests_run = t + 1
+          return cex
+    return None
+          
+        
         
     # TODO (Task 3)
                     
