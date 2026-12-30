@@ -165,7 +165,8 @@ def shrink(case, still_fails: Callable[[object], bool], max_tries: int = 2000):
     `still_fails` is a function you are given: it runs the student and the brute force on the
     candidate and says whether the student is still wrong.
     """
-    steps = 0, tries = 0
+    steps = 0
+    tries = 0
     while tries< max_tries:  
         shrank = False
         for item in shrink_candidates(case):
