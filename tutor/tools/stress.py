@@ -109,8 +109,7 @@ def stress_test(code: str, language: str, brute: str, gen, n_tests: int = MAX_TE
         
         
     # TODO (Task 3)
-                    
-    raise NotImplementedError("Task 3: stress_test")
+            
 
 
 # ----------------------------------------------------------------------------
