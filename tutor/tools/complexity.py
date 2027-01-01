@@ -269,9 +269,10 @@ def check_speed(code: str, language: str, problem, claim: str | None = None,
     check_speed_dict["predicted"]= predict_seconds(points, slope, problem.max_n)
     check_speed_dict["limit"]= problem.time_limit
     check_speed_dict["claim"]=normalize_claim(claim) if claim else None
+    predicted= check_speed_dict["predicted"]
     if stopped_at is not None:
         ver="too slow"
-    predicted= check_speed_dict["predicted"]
+    
     elif predicted is not None and predicted > 2 * problem.time_limit:
         ver="too slow"
     elif predicted is not None and predicted <= problem.time_limit / 2:
