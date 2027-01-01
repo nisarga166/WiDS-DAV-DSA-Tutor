@@ -238,7 +238,6 @@ def predict_seconds(points: list[tuple[int, float]], slope: float | None, n: int
 def check_speed(code: str, language: str, problem, claim: str | None = None,
                 sizes: list[int] | None = None) -> dict:
     """Is the code fast enough for the problem's biggest input? Returns a dict with:
-
       "points", "stopped_at"   from measure(code, language, problem.gen, sizes,
                                time_limit=2 * problem.time_limit)
                                (sizes = size_plan(problem.max_n) when sizes is None)
@@ -258,8 +257,31 @@ def check_speed(code: str, language: str, problem, claim: str | None = None,
     Why the margins of 2? Laptops differ from judges and timings are noisy. Only say
     "too slow" or "fast enough" when the answer is clear even with that noise.
     """
+    check_speed_dict= {}
+    sizes = size_plan(problem.max_n) if size_plan(problem.max_n) is None
+    points, stopped_at =  measure(code, language, problem.gen, sizes, time_limit=2 * problem.time_limit)
+    check_speed_dict["points"]= points
+    check_speed_dict["stopped_at"]= stopped_at
+    slope= loglog_slope(points)
+    check_speed_dict["slope"]= slope
+    check_speed_dict["growth"]= growth_from_slope(slope)
+    check_speed_dict["needed"]= problem.growth if problem.growth is not None else needed_growth(problem.max_n)
+    check_speed_dict["predicted"]= predict_seconds(points, slope, problem.max_n)
+    check_speed_dict["limit"]= problem.time_limit
+    check_speed_dict["claim"]=normalize_claim(claim) if claim else None
+    if stopped_at is not None:
+        ver="too slow"
+    elif predicted is not None and predicted > 2 * problem.time_limit:
+        ver="too slow"
+    elif predicted is not None and predicted <= problem.time_limit / 2:
+        ver="fast enough"
+    else:
+        ver="not sure"
+    check_speed_dict["verdict"]= ver
+    return check_speed_dict
+    
     # TODO (Task 4)
-    raise NotImplementedError("Task 4: check_speed")
+   
 
 
 def describe_speed(result: dict, max_n: int, claim_text: str | None = None) -> str:
