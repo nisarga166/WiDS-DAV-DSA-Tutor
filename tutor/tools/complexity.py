@@ -258,7 +258,7 @@ def check_speed(code: str, language: str, problem, claim: str | None = None,
     "too slow" or "fast enough" when the answer is clear even with that noise.
     """
     check_speed_dict= {}
-    sizes = size_plan(problem.max_n) if size_plan(problem.max_n) is None
+    sizes = size_plan(problem.max_n) if sizes is None
     points, stopped_at =  measure(code, language, problem.gen, sizes, time_limit=2 * problem.time_limit)
     check_speed_dict["points"]= points
     check_speed_dict["stopped_at"]= stopped_at
