@@ -197,8 +197,21 @@ def loglog_slope(points: list[tuple[int, float]]) -> float | None:
        About 1 means O(n), 2 means O(n^2), 3 means O(n^3).
     Return a plain float (float(...)), not a numpy number.
     """
+    nlist=[]
+    seclist=[]
+    for i in points:
+        n=i[0]
+        sec=i[1]
+        if sec>=MIN_SECONDS:
+            nlist.append(n)
+            seclist.append(sec)
+    if len(nlist)<2:
+        return None
+    else:
+        return float(np.polyfit(np.log(nlist), np.log(seclist),1)[0])
+            
     # TODO (Task 4)
-    raise NotImplementedError("Task 4: loglog_slope")
+    
 
 
 # ----------------------------------------------------------------------------
