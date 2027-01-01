@@ -162,8 +162,25 @@ def measure(code: str, language: str, gen, sizes: list[int], time_limit: float =
       4. Otherwise add (n, fastest) to points.
     Return (points, None) if every size finished.
     """
+    rng = random.Random(seed)
+    points=[]
+    for n in sizes:
+        text = gen.format_input(gen.generate(rng, n))
+        time_f=[]
+        for i in range(repeats):
+            ver,sec= timed_run(code, language, text, time_limit)
+            if ver!="OK":
+                return (points, n)
+            else:
+                time_f.append(sec)
+        points.append((n,min(time_f)))
+    return (points, None)
+                
+         
+        
+        
     # TODO (Task 4)
-    raise NotImplementedError("Task 4: measure")
+  
 
 
 # ----------------------------------------------------------------------------
