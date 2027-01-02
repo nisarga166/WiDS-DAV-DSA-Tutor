@@ -127,7 +127,32 @@ def parse_action(reply: str, tool_names: list[str]) -> tuple[Action | None, str 
     The error messages matter: the agent sends them back to the model so it can fix its reply.
     """
     # TODO (Task 5)
-    raise NotImplementedError("Task 5: parse_action")
+    for ind,i in enumerate(reply):
+        if i =='{':
+            strt=ind
+            break
+    for ind, i in enumerate(reply[::-1]):
+        if i =='}':
+            end=ind
+            break
+    try:
+        text= json.loads(reply[strt:-end])
+        if type(text)=="dict" and text.get("tool"):
+                if text["tool"] in tool_names or text["tool"]=="finish":
+                    if text.get("args") == True and type(text["args"])=="dict":
+                        return (Action(text["thought"] if text.get("thought") else "", text["tool"], text["args"]), None)
+                    else:
+                        return (None, "args must be a JSON object, like {}")
+                            
+                    
+                else:
+                    return (None, f"Unknown tool {tool!r}. Use one of: {', '.join(tool_names)}, finish")
+        else:
+            return (None, "I could not find a JSON object in your reply.")
+    except Exception as error:
+        return (None, f"Your JSON is not valid: {error}")
+    
+            
 
 
 # ----------------------------------------------------------------------------
